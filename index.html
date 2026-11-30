@@ -116,71 +116,126 @@
   #chat-input{flex:1; font:inherit; font-size:13.5px; padding:9px 12px; border:1px solid var(--axis); border-radius:10px;}
   #chat-form button{font:inherit; font-weight:700; font-size:13px; background:var(--ink); color:#fff; border:none; border-radius:10px; padding:0 16px; cursor:pointer;}
   @media (max-width:420px){ #chat-panel{right:16px; left:16px; width:auto;} #chat-launcher{right:16px;} }
+
+/* Editorial research dashboard · compact, accessible and responsive */
+:root{--ink:#172b32;--ink2:#43545a;--muted:#617176;--grid:#e1e5e1;--axis:#b7c4c0;--surface:#f8f9f6;--surface2:#edf2ed;--blue:#246a70;--red:#a14c36;--magenta:#ab6a54;--maxw:1320px;--line:#dce3dd;--radius:16px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;background:var(--surface);color:var(--ink)}
+a{color:var(--blue)}button,input,select{font:inherit}button,a,select,input{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #b67a39;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#fff;padding:12px;border-radius:8px}.skip:focus{top:8px}
+.wrap{width:min(100%,var(--maxw));padding:0 32px}
+.site-nav{position:sticky;top:0;z-index:30;background:rgba(248,249,246,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-inner{max-width:var(--maxw);margin:auto;min-height:64px;padding:0 32px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:14px}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;color:#fff;background:var(--blue);border-radius:9px;font-size:16px}
+.nav-links{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;min-width:0;margin-left:auto}
+.nav-links a{color:var(--ink2);font-size:13px;font-weight:600;text-decoration:none;padding:9px 10px;border-radius:8px;transition:background .18s,color .18s}
+.nav-links a:hover,.nav-links a[aria-current="location"]{background:var(--surface2);color:var(--blue)}
+header.hero{padding:48px 0 30px;text-align:left;background:none;border:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:36px;align-items:center}
+header.hero .kicker,.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:700;color:var(--blue);margin-bottom:10px}
+header.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,5vw,69px);font-weight:400;letter-spacing:-.055em;line-height:1.02;margin:0 0 16px;max-width:780px}
+header.hero p.sub{font-size:16px;margin:0;max-width:650px;color:var(--ink2)}
+header.hero .meta{font-size:12px;margin-top:14px;color:var(--muted)}
+.hero-aside{border-left:1px solid var(--line);padding:8px 0 8px 28px;display:flex;flex-direction:column;gap:12px}
+.hero-aside strong{font-family:Georgia,serif;font-size:clamp(30px,4vw,52px);font-weight:400;line-height:1;color:var(--blue);letter-spacing:-.04em}
+.hero-aside p{margin:0;font-size:14px;color:var(--ink2);max-width:33ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.action,.controls button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 15px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.action.primary,.controls button.active{background:var(--blue);color:white;border-color:var(--blue)}.action:hover,.controls button:hover{border-color:var(--blue);transform:translateY(-1px)}.action.primary:hover,.controls button.active:hover{color:white;background:#1b555a}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.stat{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;flex-direction:column;justify-content:center}
+.stat .num{font-size:clamp(22px,2.8vw,34px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.stat .lbl{font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px}
+.dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:12px}
+.dashboard section{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:23px;scroll-margin-top:12px;display:flex;flex-direction:column}
+.dashboard section:last-of-type{border-bottom:1px solid var(--line)}
+.dashboard .wide{grid-column:1/-1}
+h2{font-size:clamp(21px,2.2vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.22;margin:0 0 9px}
+p.lede{font-size:14px;line-height:1.55;margin:0 0 12px;max-width:78ch}
+.chart{border:0;border-radius:8px;margin:5px 0 0;padding:0;overflow:hidden;background:white;min-width:0}
+.chart-caption{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0 0;padding:9px 0 0;border-top:1px solid var(--line)}
+.callout,.callout.good{border:0;border-left:3px solid var(--blue);background:var(--surface2);color:var(--ink2);border-radius:0 8px 8px 0;font-size:13px;padding:11px 13px;margin:12px 0 0}
+.callout b{color:var(--ink)}.controls{margin:3px 0 6px;gap:6px}.controls button{min-height:34px;font-size:12px;padding:6px 11px}
+#chart-literacy,#chart-gender,#chart-corr1,#chart-corr2{max-width:100%}
+#s4b .chart{padding:0!important}.venn-region:focus{stroke:var(--ink);stroke-width:2}
+.venn-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.venn-buttons button{font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.venn-buttons button:hover,.venn-buttons button[aria-pressed="true"]{background:var(--surface2);border-color:var(--blue)}
+.limits{padding:12px 16px;background:var(--surface2);font-size:13px;border-radius:10px}.limits ul{margin:0;padding-left:19px}.limits li{margin:5px 0}
+.explorer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0 15px}
+.selects label{font-size:12px;font-weight:700;color:var(--ink2);display:grid;gap:5px}
+.selects select{width:100%;min-width:0;padding:10px 12px;background:#fff;color:var(--ink);border:1px solid var(--axis);border-radius:9px}
+.compare-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.compare-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.compare-card h3{font-size:12px;margin:0 0 7px;color:var(--muted);font-weight:600}.compare-values{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.compare-values strong{font-size:23px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.compare-values .second{color:var(--red)}.compare-values small{font-size:12px;color:var(--muted)}.compare-key{font-size:12px;color:var(--muted);margin:12px 0 0}.key-a{color:var(--blue)}.key-b{color:var(--red)}
+details{margin-top:12px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);padding:8px 0}
+.data-table{overflow:auto;max-height:400px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:var(--surface2);color:var(--ink2);font-size:12px}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:var(--surface)}
+footer{max-width:var(--maxw);margin:auto;text-align:left;padding:22px 32px 88px;font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+#chat-launcher{background:var(--blue);border-radius:12px;padding:12px 16px;box-shadow:0 5px 18px #172b3220}#chat-launcher:hover{background:#1b555a}#chat-panel{border-radius:14px;box-shadow:0 8px 28px #172b3226;width:370px}#chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}#chat-head button{border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer;line-height:1}#chat-input{min-width:0}#chat-form button{background:var(--blue)}.msg.user{background:var(--blue)}
+@media(max-width:1050px){.dashboard section{padding:18px}.nav-inner{gap:12px;padding:0 22px}.wrap{padding:0 22px}.nav-links a{padding:8px}.hero-grid{gap:20px}.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:15px 0 0;flex-direction:row;align-items:center}.hero-aside p{max-width:none}.nav-inner{display:block;padding:9px 16px 4px}.brand{margin-bottom:4px}.brand-mark{height:26px;width:26px}.nav-links{margin:0}.nav-links a{padding:7px 9px}.wrap{padding:0 16px}header.hero{padding:30px 0 20px}.stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px 13px}.dashboard{gap:12px}.dashboard section{padding:16px}footer{padding:20px 16px 86px}html{scroll-padding-top:110px}}
+@media(max-width:420px){.selects{grid-template-columns:1fr}.compare-card{padding:9px}.compare-values strong{font-size:19px}.hero-aside strong{font-size:35px}#chat-panel{right:12px;left:12px;width:auto}#chat-launcher{right:12px;bottom:12px}.dashboard section{padding:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="kicker">Data Story · India · UN SDG 4</div>
-  <h1>How well is each Indian state teaching its kids to read and write?</h1>
-  <p class="sub">A simple, state-by-state look at literacy (who can read and write) and the gap between boys and girls — using real government school records from 2015&ndash;16, not guesses or made-up numbers.</p>
-  <div class="meta">35 states &amp; union territories · one snapshot in time · every chart below is interactive — just hover over it</div>
-</header>
-
-<div class="wrap">
-
-  <section id="s1">
+<a class="skip" href="#main">Skip to analysis</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span> Education Atlas</a><div class="nav-links"><a href="#top">Overview</a><a href="#explore">Compare</a><a href="#s1">Literacy</a><a href="#s2">Gender gap</a><a href="#s3">Relationships</a><a href="#s4b">Overlap</a><a href="#s5">Methodology</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap hero-grid"><div><div class="kicker">Independent research / India / SDG 4</div><h1>India's education gap.</h1><p class="sub">Explore differences in literacy, gender equity and secondary-school outcomes across states and union territories.</p><div class="hero-actions"><a class="action primary" href="#explore">Compare states</a><a class="action" href="#s1">Explore findings</a></div><div class="meta">2011 Census literacy · UDISE 2015–16 school data · Historical snapshot</div></div><div class="hero-aside"><strong>30.1 pts</strong><p>Separate the highest and lowest literacy rates in the dataset. Where a person lives matters.</p></div></div></header>
+<main class="wrap" id="main">
+<div class="stat-row" aria-label="Key findings"><div class="stat"><div class="num">35</div><div class="lbl">States &amp; union territories</div></div><div class="stat"><div class="num">93.9%</div><div class="lbl">Highest literacy · Kerala</div></div><div class="stat"><div class="num">63.8%</div><div class="lbl">Lowest literacy · Bihar</div></div><div class="stat"><div class="num">27.9 pts</div><div class="lbl">Largest gender gap · Rajasthan</div></div></div>
+<div class="dashboard">
+<section id="explore" class="wide"><div class="explorer-head"><div><div class="eyebrow">01 / State explorer</div><h2>Compare any two states</h2><p class="lede">Select two locations to compare their historical indicators side by side.</p></div><button class="action" id="download-data" type="button">Download CSV ↓</button></div><div class="selects"><label for="state-a">First state<select id="state-a"></select></label><label for="state-b">Second state<select id="state-b"></select></label></div><div class="compare-grid" id="compare-grid" aria-live="polite"></div><p class="compare-key" id="compare-key"></p><details><summary>View all 35 records</summary><div class="data-table"><table><thead><tr><th scope="col">State / UT</th><th scope="col">Literacy</th><th scope="col">Male</th><th scope="col">Female</th><th scope="col">Gap (pts)</th><th scope="col">Pupils / teacher</th><th scope="col">Class 10 pass</th></tr></thead><tbody id="all-rows"></tbody></table></div></details></section>
+<section id="s1">
     <div class="eyebrow">Big picture first</div>
     <h2>Some states are far ahead of others</h2>
-    <p class="lede">The country-wide average hides a huge difference. In Kerala, almost everyone can read and write. In Bihar, nearly 1 in 3 people can't. <b>Hover over any bar</b> to see the exact number — the 3 best and 3 worst states are colored so they stand out.</p>
-    <div class="stat-row">
-      <div class="stat"><div class="num">93.9%</div><div class="lbl">Kerala — the best</div></div>
-      <div class="stat"><div class="num">63.8%</div><div class="lbl">Bihar — the lowest</div></div>
-      <div class="stat"><div class="num">~30 pts</div><div class="lbl">the gap between them</div></div>
-    </div>
-    <div class="chart"><div id="chart-literacy" style="width:100%;height:820px;"></div></div>
-    <div class="chart-caption">Source: 2011 Census figures, reported in the 2015-16 government school survey · the dotted line is the national average</div>
+    <p class="lede">Kerala leads at 93.9%, while Bihar is at 63.8%. Compare the highest and lowest rates, or expand to every state and territory.</p>
+    <div class="controls" aria-label="Literacy chart range"><button type="button" class="active" data-chart="literacy" data-range="compact" aria-pressed="true">Highest &amp; lowest</button><button type="button" data-chart="literacy" data-range="all" aria-pressed="false">All 35</button></div>
+    <div class="chart"><div id="chart-literacy" style="width:100%;height:380px;"></div></div>
+    <div class="chart-caption">2011 Census literacy, reported in the 2015–16 survey. Dashed line: unweighted mean across 35 locations.</div>
   </section>
 
   <section id="s2">
     <div class="eyebrow">Boys vs. girls</div>
-    <h2>In every single state, boys are ahead of girls</h2>
-    <p class="lede">This chart compares literacy for boys (blue) and girls (pink) in each state. In every state, boys score higher — the only question is by how much. In Rajasthan, the gap is the biggest in the country: almost 28 points. <b>Hover over the dots</b> to compare a state's boys and girls directly.</p>
-    <div class="chart"><div id="chart-gender" style="width:100%;height:900px;"></div></div>
-    <div class="chart-caption">States are sorted from smallest gap to biggest · the 3 widest gaps are labeled</div>
+    <h2>Male literacy exceeds female literacy in every location</h2>
+    <p class="lede">Rajasthan has the widest gap (27.9 percentage points). Each pair of dots compares male and female literacy; the number is the gap.</p>
+    <div class="controls" aria-label="Gender chart range"><button type="button" class="active" data-chart="gender" data-range="compact" aria-pressed="true">Widest &amp; narrowest</button><button type="button" data-chart="gender" data-range="all" aria-pressed="false">All 35</button></div><div class="chart"><div id="chart-gender" style="width:100%;height:380px;"></div></div>
+    <div class="chart-caption">Dots show female and male literacy; labels show percentage-point gaps.</div>
     <div class="callout"><b>Rajasthan, Jharkhand, and Chhattisgarh</b> have the biggest gaps between boys and girls — more than double the gap seen in states like Meghalaya or Mizoram.</div>
   </section>
 
   <section id="s3">
     <div class="eyebrow">Connecting the dots</div>
-    <h2>The more literate a state is, the smaller its boy-girl gap tends to be</h2>
-    <p class="lede">Here, each dot is one state. States further to the right have higher overall literacy. States lower down have a smaller gap between boys and girls. The pattern is clear: better overall literacy usually comes with a smaller gap — these two problems seem to move together, not separately.</p>
-    <div class="chart"><div id="chart-corr1" style="width:100%;height:520px;"></div></div>
+    <h2>Higher literacy, smaller gender gaps</h2>
+    <p class="lede">Each dot is a state or territory. Higher overall literacy is associated with smaller gender gaps.</p>
+    <div class="chart"><div id="chart-corr1" style="width:100%;height:370px;"></div></div>
     <div class="chart-caption">Each dot is one state · the red line shows the overall pattern</div>
-    <div class="callout good">This is a strong pattern (measured as &minus;0.74 on a scale from &minus;1 to 1, where numbers closer to &minus;1 or 1 mean a stronger link). In plain terms: raising overall literacy and closing the gender gap look like the same fight, not two separate ones.</div>
+    <div class="callout good">Pearson r = −0.74: a strong negative association. This does not establish causation.</div>
   </section>
 
   <section id="s4">
     <div class="eyebrow">Testing a common assumption</div>
-    <h2>Bigger classrooms don't clearly mean worse exam results</h2>
-    <p class="lede">It seems obvious: more students per teacher should mean worse exam scores. This data says that's not really true. Uttar Pradesh and Bihar have the most crowded classrooms in the country, but their pass rates land right in the middle of the pack — not at the bottom.</p>
-    <div class="chart"><div id="chart-corr2" style="width:100%;height:520px;"></div></div>
+    <h2>Pupil–teacher ratios and exam outcomes</h2>
+    <p class="lede">States with more pupils per teacher do not consistently have lower Class 10 pass rates in this snapshot. Pupil–teacher ratio is not the same as class size.</p>
+    <div class="chart"><div id="chart-corr2" style="width:100%;height:370px;"></div></div>
     <div class="chart-caption">Each dot is one state · the flat line shows there's basically no pattern here</div>
-    <div class="callout">This measured at almost 0 (&minus;0.13 on the same &minus;1 to 1 scale) — in plain terms, barely any link at all. It would have been easy to quietly drop this chart when it didn't confirm the expected story. It's shown here anyway: finding out that a popular assumption doesn't hold up is just as useful as confirming one that does, especially before spending a real budget on it.</div>
+    <div class="callout">Pearson r = −0.13: weak linear association in these data. It does not show that teacher availability is unimportant.</div>
   </section>
 
-  <section id="s4b">
+  <section id="s4b" class="wide">
     <div class="eyebrow">Putting it all together</div>
     <h2>Which states show up in more than one problem area?</h2>
     <p class="lede">Each circle below is one problem: below-average literacy, a bigger-than-average boy-girl gap, and more crowded classrooms than average. A state can land in more than one circle at once. <b>Click any region</b> to see which states are in it — the middle, where all three overlap, is where several problems are stacked on top of each other.</p>
     <div class="chart" style="padding:20px 8px;">
       <svg id="venn-svg" viewBox="0 0 760 560" style="width:100%; max-width:640px; display:block; margin:0 auto;"></svg>
     </div>
-    <div id="venn-detail" class="callout" style="display:none;"></div>
+    <div class="venn-buttons" id="venn-buttons" aria-label="Select an overlap"></div><div id="venn-detail" class="callout" style="display:none;"></div>
     <div class="chart-caption">Based on this dataset's own averages · click a region, or one of the labels below it, to see the state list</div>
   </section>
 
-  <section id="s5">
+  <section id="s5" class="wide">
     <div class="eyebrow">What this data can't tell us</div>
     <h2>Being upfront about the limits</h2>
     <div class="limits">
@@ -195,6 +250,7 @@
   </section>
 
 </div>
+</main>
 
 <footer>
   Data © Ministry of Education, Government of India (UDISE), accessed via a public Kaggle mirror. Independent analysis, not affiliated with or endorsed by the Ministry of Education or UDISE+.<br><br>
@@ -203,13 +259,12 @@
   <a href="https://ruchirganatra-github-io.vercel.app">portfolio</a>
 </footer>
 
-<button id="chat-launcher" onclick="toggleChat()">💬 Ask about this data</button>
-<div id="chat-panel">
+<button id="chat-launcher" type="button" aria-controls="chat-panel" aria-expanded="false" onclick="toggleChat()">Ask the data assistant</button>
+<div id="chat-panel" role="region" aria-label="Data assistant">
   <div id="chat-head">
-    <b>Data Assistant</b>
-    <div>Answers come only from the numbers on this page — no outside AI, nothing sent anywhere.</div>
+    <div><b>Data Assistant</b><div>Local, dataset-based answers. No external AI.</div></div><button type="button" aria-label="Close assistant" onclick="toggleChat()">×</button>
   </div>
-  <div id="chat-log"></div>
+  <div id="chat-log" role="log" aria-live="polite"></div>
   <div id="chat-suggest">
     <button onclick="askChat('Which state has the highest literacy?')">Highest literacy?</button>
     <button onclick="askChat('Which state has the biggest gender gap?')">Biggest gender gap?</button>
@@ -217,7 +272,7 @@
     <button onclick="askChat('What is the crowding vs pass rate finding?')">Crowding vs. pass rate?</button>
   </div>
   <form id="chat-form" onsubmit="return submitChat(event)">
-    <input id="chat-input" type="text" placeholder="Ask about any state or finding…" autocomplete="off">
+    <input id="chat-input" aria-label="Ask a data question" type="text" placeholder="Ask about any state or finding…" autocomplete="off">
     <button type="submit">Send</button>
   </form>
 </div>
@@ -225,8 +280,8 @@
 <script>
 const DATA = [{"state": "Jammu And Kashmir", "literacy_rate": 68.74, "male_literacy_rate": 78.26, "female_literacy_rate": 58.01, "gender_gap": 20.3, "pupil_teacher_ratio": 18.7, "class10_appeared": 120034, "class10_passed": 78870, "class10_pass_rate": 65.7}, {"state": "Himachal Pradesh", "literacy_rate": 83.78, "male_literacy_rate": 90.83, "female_literacy_rate": 76.6, "gender_gap": 14.2, "pupil_teacher_ratio": 15.8, "class10_appeared": 132047, "class10_passed": 99737, "class10_pass_rate": 75.5}, {"state": "Punjab", "literacy_rate": 76.68, "male_literacy_rate": 81.48, "female_literacy_rate": 71.34, "gender_gap": 10.1, "pupil_teacher_ratio": 19.5, "class10_appeared": 422929, "class10_passed": 359711, "class10_pass_rate": 85.1}, {"state": "Chandigarh", "literacy_rate": 86.43, "male_literacy_rate": 90.54, "female_literacy_rate": 81.38, "gender_gap": 9.2, "pupil_teacher_ratio": 20.3, "class10_appeared": 16759, "class10_passed": 16141, "class10_pass_rate": 96.3}, {"state": "Uttarakhand", "literacy_rate": 79.63, "male_literacy_rate": 88.33, "female_literacy_rate": 70.7, "gender_gap": 17.6, "pupil_teacher_ratio": 19.7, "class10_appeared": 185631, "class10_passed": 141466, "class10_pass_rate": 76.2}, {"state": "Haryana", "literacy_rate": 76.64, "male_literacy_rate": 85.38, "female_literacy_rate": 66.77, "gender_gap": 18.6, "pupil_teacher_ratio": 17.3, "class10_appeared": 400057, "class10_passed": 250160, "class10_pass_rate": 62.5}, {"state": "Delhi", "literacy_rate": 86.34, "male_literacy_rate": 91.03, "female_literacy_rate": 80.93, "gender_gap": 10.1, "pupil_teacher_ratio": 25.5, "class10_appeared": 0, "class10_passed": 0, "class10_pass_rate": null}, {"state": "Rajasthan", "literacy_rate": 67.06, "male_literacy_rate": 80.51, "female_literacy_rate": 52.66, "gender_gap": 27.9, "pupil_teacher_ratio": 24.8, "class10_appeared": 950554, "class10_passed": 767077, "class10_pass_rate": 80.7}, {"state": "Uttar Pradesh", "literacy_rate": 69.72, "male_literacy_rate": 79.24, "female_literacy_rate": 59.26, "gender_gap": 20.0, "pupil_teacher_ratio": 68.3, "class10_appeared": 1898964, "class10_passed": 1578736, "class10_pass_rate": 83.1}, {"state": "Bihar", "literacy_rate": 63.82, "male_literacy_rate": 73.39, "female_literacy_rate": 53.33, "gender_gap": 20.1, "pupil_teacher_ratio": 70.1, "class10_appeared": 1240895, "class10_passed": 938185, "class10_pass_rate": 75.6}, {"state": "Sikkim", "literacy_rate": 82.2, "male_literacy_rate": 87.29, "female_literacy_rate": 76.43, "gender_gap": 10.9, "pupil_teacher_ratio": 16.1, "class10_appeared": 9491, "class10_passed": 8745, "class10_pass_rate": 92.1}, {"state": "Arunachal Pradesh", "literacy_rate": 66.95, "male_literacy_rate": 73.69, "female_literacy_rate": 59.57, "gender_gap": 14.1, "pupil_teacher_ratio": 26.5, "class10_appeared": 25126, "class10_passed": 21708, "class10_pass_rate": 86.4}, {"state": "Nagaland", "literacy_rate": 80.11, "male_literacy_rate": 83.29, "female_literacy_rate": 76.69, "gender_gap": 6.6, "pupil_teacher_ratio": 16.2, "class10_appeared": 14906, "class10_passed": 11512, "class10_pass_rate": 77.2}, {"state": "Manipur", "literacy_rate": 79.85, "male_literacy_rate": 86.49, "female_literacy_rate": 73.17, "gender_gap": 13.3, "pupil_teacher_ratio": 14.3, "class10_appeared": 34945, "class10_passed": 29029, "class10_pass_rate": 83.1}, {"state": "Mizoram", "literacy_rate": 91.58, "male_literacy_rate": 93.72, "female_literacy_rate": 89.4, "gender_gap": 4.3, "pupil_teacher_ratio": 10.9, "class10_appeared": 13528, "class10_passed": 11217, "class10_pass_rate": 82.9}, {"state": "Tripura", "literacy_rate": 87.75, "male_literacy_rate": 92.18, "female_literacy_rate": 83.15, "gender_gap": 9.0, "pupil_teacher_ratio": 18.9, "class10_appeared": 39761, "class10_passed": 27312, "class10_pass_rate": 68.7}, {"state": "Meghalaya", "literacy_rate": 75.48, "male_literacy_rate": 77.17, "female_literacy_rate": 73.78, "gender_gap": 3.4, "pupil_teacher_ratio": 14.3, "class10_appeared": 32590, "class10_passed": 23626, "class10_pass_rate": 72.5}, {"state": "Assam", "literacy_rate": 73.18, "male_literacy_rate": 78.81, "female_literacy_rate": 67.27, "gender_gap": 11.5, "pupil_teacher_ratio": 15.2, "class10_appeared": 340288, "class10_passed": 223972, "class10_pass_rate": 65.8}, {"state": "West Bengal", "literacy_rate": 77.08, "male_literacy_rate": 82.67, "female_literacy_rate": 71.16, "gender_gap": 11.5, "pupil_teacher_ratio": 45.7, "class10_appeared": 1029645, "class10_passed": 851019, "class10_pass_rate": 82.7}, {"state": "Jharkhand", "literacy_rate": 67.63, "male_literacy_rate": 78.45, "female_literacy_rate": 56.21, "gender_gap": 22.2, "pupil_teacher_ratio": 68.8, "class10_appeared": 386110, "class10_passed": 297770, "class10_pass_rate": 77.1}, {"state": "Odisha", "literacy_rate": 73.45, "male_literacy_rate": 82.4, "female_literacy_rate": 64.36, "gender_gap": 18.0, "pupil_teacher_ratio": 23.6, "class10_appeared": 482707, "class10_passed": 399347, "class10_pass_rate": 82.7}, {"state": "Chhattisgarh", "literacy_rate": 71.04, "male_literacy_rate": 81.45, "female_literacy_rate": 60.59, "gender_gap": 20.9, "pupil_teacher_ratio": 32.0, "class10_appeared": 415577, "class10_passed": 242815, "class10_pass_rate": 58.4}, {"state": "Madhya Pradesh", "literacy_rate": 70.63, "male_literacy_rate": 80.53, "female_literacy_rate": 60.02, "gender_gap": 20.5, "pupil_teacher_ratio": 38.9, "class10_appeared": 878465, "class10_passed": 561256, "class10_pass_rate": 63.9}, {"state": "Gujarat", "literacy_rate": 79.31, "male_literacy_rate": 87.23, "female_literacy_rate": 70.73, "gender_gap": 16.5, "pupil_teacher_ratio": 32.1, "class10_appeared": 805468, "class10_passed": 508045, "class10_pass_rate": 63.1}, {"state": "Daman & Diu", "literacy_rate": 87.07, "male_literacy_rate": 91.48, "female_literacy_rate": 79.59, "gender_gap": 11.9, "pupil_teacher_ratio": 17.0, "class10_appeared": 2697, "class10_passed": 1625, "class10_pass_rate": 60.3}, {"state": "Dadra & Nagar Haveli", "literacy_rate": 77.65, "male_literacy_rate": 86.46, "female_literacy_rate": 65.93, "gender_gap": 20.5, "pupil_teacher_ratio": 30.2, "class10_appeared": 5681, "class10_passed": 3067, "class10_pass_rate": 54.0}, {"state": "Maharashtra", "literacy_rate": 82.91, "male_literacy_rate": 89.82, "female_literacy_rate": 75.48, "gender_gap": 14.3, "pupil_teacher_ratio": 29.2, "class10_appeared": 1549689, "class10_passed": 1411428, "class10_pass_rate": 91.1}, {"state": "Andhra Pradesh", "literacy_rate": 67.66, "male_literacy_rate": 75.56, "female_literacy_rate": 59.74, "gender_gap": 15.8, "pupil_teacher_ratio": 29.3, "class10_appeared": 46403, "class10_passed": 43984, "class10_pass_rate": 94.8}, {"state": "Karnataka", "literacy_rate": 75.6, "male_literacy_rate": 82.85, "female_literacy_rate": 68.13, "gender_gap": 14.7, "pupil_teacher_ratio": 19.0, "class10_appeared": 712754, "class10_passed": 617282, "class10_pass_rate": 86.6}, {"state": "Goa", "literacy_rate": 87.4, "male_literacy_rate": 92.81, "female_literacy_rate": 81.84, "gender_gap": 11.0, "pupil_teacher_ratio": 15.0, "class10_appeared": 20322, "class10_passed": 17966, "class10_pass_rate": 88.4}, {"state": "Lakshadweep", "literacy_rate": 92.28, "male_literacy_rate": 96.11, "female_literacy_rate": 88.25, "gender_gap": 7.9, "pupil_teacher_ratio": 10.5, "class10_appeared": 1390, "class10_passed": 1254, "class10_pass_rate": 90.2}, {"state": "Kerala", "literacy_rate": 93.91, "male_literacy_rate": 96.02, "female_literacy_rate": 91.98, "gender_gap": 4.0, "pupil_teacher_ratio": 18.2, "class10_appeared": 475698, "class10_passed": 470004, "class10_pass_rate": 98.8}, {"state": "Tamil Nadu", "literacy_rate": 80.33, "male_literacy_rate": 86.81, "female_literacy_rate": 73.86, "gender_gap": 13.0, "pupil_teacher_ratio": 22.8, "class10_appeared": 1068506, "class10_passed": 992450, "class10_pass_rate": 92.9}, {"state": "Puducherry", "literacy_rate": 86.55, "male_literacy_rate": 92.12, "female_literacy_rate": 81.22, "gender_gap": 10.9, "pupil_teacher_ratio": 14.2, "class10_appeared": 21910, "class10_passed": 20543, "class10_pass_rate": 93.8}, {"state": "Andaman & Nicobar Islands", "literacy_rate": 86.27, "male_literacy_rate": 90.11, "female_literacy_rate": 81.84, "gender_gap": 8.3, "pupil_teacher_ratio": 14.5, "class10_appeared": 5771, "class10_passed": 5110, "class10_pass_rate": 88.5}];
 
-const INK="#0b0b0b", INK2="#52514e", MUTED="#898781", GRID="#e1e0d9", AXIS="#c3c2b7";
-const BLUE="#2a78d6", RED="#e34948", MAGENTA="#e87ba4", GREY="#c7c6bf";
+const INK="#172b32", INK2="#43545a", MUTED="#617176", GRID="#e1e5e1", AXIS="#b7c4c0";
+const BLUE="#246a70", RED="#a14c36", MAGENTA="#ab6a54", GREY="#b9c9c5";
 
 const baseLayout = {
   font: {family:'-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif', color:INK2, size:12},
@@ -236,75 +291,35 @@ const baseLayout = {
 };
 const config = {displayModeBar:false, responsive:true};
 
-// ---------- Chart 1: literacy ranking ----------
-(function(){
-  const d = [...DATA].sort((a,b)=>a.literacy_rate-b.literacy_rate);
-  const mean = d.reduce((s,r)=>s+r.literacy_rate,0)/d.length;
-  const top3 = new Set([...d].sort((a,b)=>b.literacy_rate-a.literacy_rate).slice(0,3).map(r=>r.state));
-  const bot3 = new Set([...d].sort((a,b)=>a.literacy_rate-b.literacy_rate).slice(0,3).map(r=>r.state));
-  const colors = d.map(r=> top3.has(r.state)?BLUE : bot3.has(r.state)?RED : GREY);
 
-  const trace = {
-    type:'bar', orientation:'h',
-    y:d.map(r=>r.state), x:d.map(r=>r.literacy_rate),
-    marker:{color:colors},
-    hovertemplate:'<b>%{y}</b><br>Literacy: %{x}%<extra></extra>',
-  };
-  const layout = Object.assign({}, baseLayout, {
-    height:820,
-    margin:{l:150,r:30,t:10,b:36},
-    xaxis:{title:'Overall literacy rate (%)', range:[0,105], gridcolor:GRID, zeroline:false},
-    yaxis:{tickfont:{size:10.5}, automargin:true},
-    shapes:[{type:'line', x0:mean,x1:mean,y0:-0.5,y1:d.length-0.5, line:{color:MUTED,width:1,dash:'dot'}}],
-    annotations:[{x:mean, y:d.length-0.5, text:`national avg ${mean.toFixed(0)}%`, showarrow:false,
-      xanchor:'left', font:{color:MUTED,size:10.5}, yshift:10}],
-  });
-  Plotly.newPlot('chart-literacy',[trace],layout,config);
-})();
-
-// ---------- Chart 2: gender gap dumbbell ----------
-(function(){
-  const d = [...DATA].sort((a,b)=>a.gender_gap-b.gender_gap);
-  const states = d.map(r=>r.state);
-  const widest = new Set([...d].sort((a,b)=>b.gender_gap-a.gender_gap).slice(0,3).map(r=>r.state));
-
-  const lines = {
-    type:'scatter', mode:'lines', x:[], y:[],
-    line:{color:AXIS,width:1.6}, hoverinfo:'skip', showlegend:false,
-  };
-  d.forEach(r=>{
-    lines.x.push(r.female_literacy_rate, r.male_literacy_rate, null);
-    lines.y.push(r.state, r.state, null);
-  });
-
-  const female = {
-    type:'scatter', mode:'markers', name:'Female',
-    x:d.map(r=>r.female_literacy_rate), y:states,
-    marker:{color:MAGENTA, size:9, line:{color:'#fff',width:1.5}},
-    hovertemplate:'<b>%{y}</b><br>Female literacy: %{x}%<extra></extra>',
-  };
-  const male = {
-    type:'scatter', mode:'markers', name:'Male',
-    x:d.map(r=>r.male_literacy_rate), y:states,
-    marker:{color:BLUE, size:9, line:{color:'#fff',width:1.5}},
-    hovertemplate:'<b>%{y}</b><br>Male literacy: %{x}%<extra></extra>',
-  };
-
-  const annotations = d.filter(r=>widest.has(r.state)).map(r=>({
-    x:r.male_literacy_rate, y:r.state, text:`+${r.gender_gap.toFixed(0)} pts`,
-    showarrow:false, xanchor:'left', xshift:8, font:{color:INK,size:10.5,family:'inherit'},
-  }));
-
-  const layout = Object.assign({}, baseLayout, {
-    height:900,
-    margin:{l:160,r:60,t:10,b:36},
-    xaxis:{title:'Literacy rate (%)', range:[45,108], gridcolor:GRID, zeroline:false},
-    yaxis:{tickfont:{size:10}, automargin:true},
-    legend:{orientation:'h', x:1, xanchor:'right', y:1.05},
-    annotations,
-  });
-  Plotly.newPlot('chart-gender',[lines,female,male],layout,config);
-})();
+const compactRows = (d,full) => full ? d : [...d.slice(0,6),...d.slice(-6)];
+const smallScreen = () => window.matchMedia('(max-width:640px)').matches;
+function chartUnavailable(id){const el=document.getElementById(id);el.style.height='auto';el.textContent='Chart could not load. All values remain available in the state explorer.';}
+function renderRank(kind,full=false){
+ const id='chart-'+kind, el=document.getElementById(id);
+ if(!window.Plotly){chartUnavailable(id);return;}
+ const gender=kind==='gender', key=gender?'gender_gap':'literacy_rate';
+ const all=[...DATA].sort((a,b)=>a[key]-b[key]), d=compactRows(all,full), states=d.map(r=>r.state);
+ const h=full?Math.max(760,d.length*24+70):380;el.style.height=h+'px';
+ const margin={l:smallScreen()?106:139,r:gender?45:37,t:gender?43:23,b:43};
+ const yaxis={tickfont:{size:smallScreen()?9:11},automargin:true,categoryorder:'array',categoryarray:states};
+ let traces,layout;
+ if(!gender){
+ const mean=all.reduce((sum,r)=>sum+r[key],0)/all.length, lo=new Set(all.slice(0,3).map(r=>r.state)),hi=new Set(all.slice(-3).map(r=>r.state));
+ traces=[{type:'bar',orientation:'h',y:states,x:d.map(r=>r[key]),marker:{color:d.map(r=>hi.has(r.state)?BLUE:lo.has(r.state)?RED:GREY),line:{width:0}},text:d.map(r=>r[key].toFixed(1)+'%'),textposition:'outside',textfont:{size:10,color:INK},cliponaxis:false,hovertemplate:'%{y}: %{x:.2f}%<extra></extra>'}];
+ layout={height:h,margin,xaxis:{title:'Literacy (%)',range:[0,112],gridcolor:GRID,zeroline:false},yaxis,bargap:.32,shapes:[{type:'line',xref:'x',yref:'paper',x0:mean,x1:mean,y0:0,y1:1,line:{color:MUTED,width:1.2,dash:'dot'}}],annotations:[{x:mean,y:1,xref:'x',yref:'paper',text:'Mean '+mean.toFixed(1)+'%',showarrow:false,yshift:11,font:{size:10,color:MUTED}}]};
+ } else {
+ const lines={type:'scatter',mode:'lines',x:[],y:[],line:{color:AXIS,width:2},hoverinfo:'skip',showlegend:false};d.forEach(r=>{lines.x.push(r.female_literacy_rate,r.male_literacy_rate,null);lines.y.push(r.state,r.state,null);});
+ const dots=(field,name,color,symbol)=>({type:'scatter',mode:'markers',name,x:d.map(r=>r[field]),y:states,marker:{color,size:8,symbol},hovertemplate:'%{y}: %{x:.2f}%<extra>'+name+'</extra>'});
+ traces=[lines,dots('female_literacy_rate','Female',MAGENTA,'circle'),dots('male_literacy_rate','Male',BLUE,'diamond')];
+ layout={height:h,margin,xaxis:{title:'Literacy (%)',range:[45,115],gridcolor:GRID,zeroline:false},yaxis,legend:{orientation:'h',x:0,y:1.11,font:{size:10}},annotations:d.map(r=>({x:r.male_literacy_rate,y:r.state,text:r.gender_gap.toFixed(1),showarrow:false,xanchor:'left',xshift:7,font:{size:10,color:INK}}))};
+ }
+ Plotly.react(id,traces,Object.assign({},baseLayout,layout),config);
+}
+renderRank('literacy');renderRank('gender');
+document.querySelectorAll('[data-chart]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-chart="'+btn.dataset.chart+'"]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderRank(btn.dataset.chart,btn.dataset.range==='all');
+}));
 
 // ---------- Chart 3: literacy vs gender gap scatter ----------
 (function(){
@@ -338,18 +353,18 @@ const config = {displayModeBar:false, responsive:true};
   };
   const annotations = DATA.filter(d=>callouts.has(d.state)).map(d=>({
     x:d.literacy_rate, y:d.gender_gap, text:d.state, showarrow:false,
-    xanchor:'left', xshift:6, yshift:4, font:{size:10.5,color:INK},
+    xanchor:d.literacy_rate>85?'right':'left', xshift:d.literacy_rate>85?-5:5, yshift:7, font:{size:10,color:INK},
   }));
   annotations.push({x:0.03,y:0.05, xref:'paper',yref:'paper', text:`r = ${r.toFixed(2)}`,
     showarrow:false, font:{size:14,color:RED,family:'inherit'}, xanchor:'left'});
 
   const layout = Object.assign({}, baseLayout, {
-    height:520, margin:{l:60,r:30,t:10,b:50},
+    height:370, margin:{l:54,r:18,t:16,b:48},
     xaxis:{title:'Overall literacy rate (%)', gridcolor:GRID, zeroline:false},
     yaxis:{title:'Gender gap (points)', gridcolor:GRID, zeroline:false},
     showlegend:false, annotations,
   });
-  Plotly.newPlot('chart-corr1',[pts,trend],layout,config);
+  if(window.Plotly) Plotly.newPlot('chart-corr1',[pts,trend],layout,config); else chartUnavailable('chart-corr1');
 })();
 
 // ---------- Chart 4: PTR vs pass rate scatter ----------
@@ -384,23 +399,21 @@ const config = {displayModeBar:false, responsive:true};
   };
   const annotations = d.filter(row=>callouts.has(row.state)).map(row=>({
     x:row.pupil_teacher_ratio, y:row.class10_pass_rate, text:row.state, showarrow:false,
-    xanchor:'left', xshift:6, yshift:4, font:{size:10.5,color:INK},
+    xanchor:row.pupil_teacher_ratio>45?'right':'left', xshift:row.pupil_teacher_ratio>45?-5:5, yshift:7, font:{size:10,color:INK},
   }));
-  annotations.push({x:0.97,y:0.95, xref:'paper',yref:'paper', text:`r = ${r.toFixed(2)} (no meaningful relationship)`,
+  annotations.push({x:0.97,y:0.95, xref:'paper',yref:'paper', text:`r = ${r.toFixed(2)}`,
     showarrow:false, font:{size:12.5,color:MUTED,family:'inherit'}, xanchor:'right'});
 
   const layout = Object.assign({}, baseLayout, {
-    height:520, margin:{l:60,r:30,t:10,b:50},
+    height:370, margin:{l:54,r:18,t:16,b:48},
     xaxis:{title:'Pupil-teacher ratio (secondary)', gridcolor:GRID, zeroline:false},
     yaxis:{title:'Class 10 pass rate (%)', gridcolor:GRID, zeroline:false},
     showlegend:false, annotations,
   });
-  Plotly.newPlot('chart-corr2',[pts,trend],layout,config);
+  if(window.Plotly) Plotly.newPlot('chart-corr2',[pts,trend],layout,config); else chartUnavailable('chart-corr2');
 })();
 
-window.addEventListener('resize', ()=>{
-  ['chart-literacy','chart-gender','chart-corr1','chart-corr2'].forEach(id=>Plotly.Plots.resize(document.getElementById(id)));
-});
+// Plotly's responsive config handles window resize without duplicate listeners.
 
 // ============================================================
 // Venn diagram: below-average literacy / above-average gender
@@ -439,9 +452,9 @@ window.addEventListener('resize', ()=>{
   const R = 165;
   const cA = {x:300, y:225}, cB = {x:460, y:225}, cC = {x:380, y:365};
   const circles = [
-    {c:cA, color:'#2a78d6', label:'Below-average literacy', key:'A'},
-    {c:cB, color:'#e34948', label:'Bigger-than-average gender gap', key:'B'},
-    {c:cC, color:'#e8b23d', label:'More crowded classrooms', key:'C'},
+    {c:cA, color:BLUE, label:'Below-average literacy', key:'A'},
+    {c:cB, color:RED, label:'Bigger-than-average gender gap', key:'B'},
+    {c:cC, color:'#bc9145', label:'More crowded classrooms', key:'C'},
   ];
 
   circles.forEach(circ=>{
@@ -465,7 +478,7 @@ window.addEventListener('resize', ()=>{
     const states = regionStates(key);
     const pos = regionLabelPos[key];
     const hit = el('circle', {cx:pos.x, cy:pos.y-6, r:34, fill:'transparent', class:'venn-region', 'data-key':key});
-    hit.addEventListener('click', ()=>showVennDetail(key));
+    hit.setAttribute('tabindex','0');hit.setAttribute('role','button');hit.setAttribute('aria-label',regionNames[key]+': '+states.length+' locations');hit.addEventListener('click',()=>showVennDetail(key));hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showVennDetail(key);}});const btn=document.createElement('button');btn.type='button';btn.dataset.region=key;btn.setAttribute('aria-pressed','false');btn.textContent=regionNames[key]+' · '+states.length;btn.addEventListener('click',()=>showVennDetail(key));document.getElementById('venn-buttons').appendChild(btn);
     svg.appendChild(hit);
     const t1 = el('text', {x:pos.x, y:pos.y, 'text-anchor':'middle', class:'venn-count'});
     t1.textContent = states.length;
@@ -485,10 +498,10 @@ window.addEventListener('resize', ()=>{
   window.showVennDetail = function(key){
     const states = regionStates(key);
     const box = document.getElementById('venn-detail');
-    box.style.display = 'block';
+    box.style.display = 'block';document.querySelectorAll('[data-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.region===key)));
     box.innerHTML = `<b>${regionNames[key]} (${states.length} state${states.length===1?'':'s'})</b>` +
       (states.length ? `<ul>${states.map(s=>`<li>${s}</li>`).join('')}</ul>` : '<div style="margin-top:6px;">No states fall into this exact combination.</div>');
-    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    // Keep the diagram in view while the selected region updates.
   };
 })();
 
@@ -505,7 +518,7 @@ window.addEventListener('resize', ()=>{
 
   window.toggleChat = function(){
     const panel = document.getElementById('chat-panel');
-    panel.classList.toggle('open');
+    panel.classList.toggle('open');const open=panel.classList.contains('open');document.getElementById('chat-launcher').setAttribute('aria-expanded',String(open));if(open)document.getElementById('chat-input').focus();else document.getElementById('chat-launcher').focus();
     if(panel.classList.contains('open') && !panel.dataset.greeted){
       panel.dataset.greeted = '1';
       addMsg('bot', "Hi! Ask me about any state, or try one of the suggestions below.");
@@ -543,7 +556,7 @@ window.addEventListener('resize', ()=>{
     parts.push(r.class10_pass_rate==null
       ? `Its Class 10 exam pass rate isn't available (no students appeared that cycle in this data).`
       : `Its Class 10 exam pass rate is ${r.class10_pass_rate}%.`);
-    parts.push(r.literacy_rate < meanLit ? "That's below the national average literacy in this dataset." : "That's above the national average literacy in this dataset.");
+    parts.push(r.literacy_rate < meanLit ? "That's below the unweighted state/UT average in this dataset." : "That's above the unweighted state/UT average in this dataset.");
     return parts.join(' ');
   }
 
@@ -578,6 +591,29 @@ window.addEventListener('resize', ()=>{
     }
     setTimeout(()=>addMsg('bot', answer), 220);
   };
+})();
+
+(function(){
+ const sorted=[...DATA].sort((a,b)=>a.state.localeCompare(b.state)),a=document.getElementById('state-a'),b=document.getElementById('state-b');
+ [a,b].forEach(sel=>sorted.forEach(r=>{const o=document.createElement('option');o.value=r.state;o.textContent=r.state;sel.appendChild(o);}));
+ a.value='Kerala';b.value='Bihar';
+ const metrics=[['Overall literacy','literacy_rate','%'],['Gender gap','gender_gap',' pts'],['Pupils per teacher','pupil_teacher_ratio',''],['Class 10 pass rate','class10_pass_rate','%']];
+ const format=(v,unit)=>v===null?'N/A':v.toFixed(1)+unit;
+ function render(){
+ const x=DATA.find(r=>r.state===a.value),y=DATA.find(r=>r.state===b.value);
+ document.getElementById('compare-grid').innerHTML=metrics.map(([label,key,unit])=>'<div class="compare-card"><h3>'+label+'</h3><div class="compare-values"><strong class="key-a">'+format(x[key],unit)+'</strong><small>vs</small><strong class="second">'+format(y[key],unit)+'</strong></div></div>').join('');
+ document.getElementById('compare-key').innerHTML='<span class="key-a">● '+x.state+'</span> &nbsp; <span class="key-b">◆ '+y.state+'</span> · N/A means missing, not zero';
+ }
+ a.addEventListener('change',render);b.addEventListener('change',render);render();
+ document.getElementById('all-rows').innerHTML=sorted.map(r=>'<tr><th scope="row">'+r.state+'</th>'+[['literacy_rate','%'],['male_literacy_rate','%'],['female_literacy_rate','%'],['gender_gap',''],['pupil_teacher_ratio',''],['class10_pass_rate','%']].map(([key,u])=>'<td>'+format(r[key],u)+'</td>').join('')+'</tr>').join('');
+ document.getElementById('download-data').addEventListener('click',()=>{
+ const keys=Object.keys(DATA[0]);const csv=[keys.join(','),...sorted.map(r=>keys.map(k=>r[k]===null?'':typeof r[k]==='string'?'"'+r[k].replaceAll('"','""')+'"':r[k]).join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='india-education-historical-snapshot.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('chat-panel').classList.contains('open'))toggleChat();});
+ if('IntersectionObserver' in window){
+ const nav=[...document.querySelectorAll('.nav-links a')],observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(!visible.length)return;nav.forEach(link=>{if(link.getAttribute('href')==='#'+visible[0].target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});},{rootMargin:'-110px 0px -55% 0px'});nav.forEach(link=>{const node=document.querySelector(link.getAttribute('href'));if(node)observer.observe(node);});
+ }
 })();
 </script>
 </body>
