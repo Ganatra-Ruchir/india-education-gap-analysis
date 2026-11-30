@@ -177,6 +177,13 @@ footer{max-width:var(--maxw);margin:auto;text-align:left;padding:22px 32px 88px;
 @media(max-width:800px){.dashboard{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:15px 0 0;flex-direction:row;align-items:center}.hero-aside p{max-width:none}.nav-inner{display:block;padding:9px 16px 4px}.brand{margin-bottom:4px}.brand-mark{height:26px;width:26px}.nav-links{margin:0}.nav-links a{padding:7px 9px}.wrap{padding:0 16px}header.hero{padding:30px 0 20px}.stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px 13px}.dashboard{gap:12px}.dashboard section{padding:16px}footer{padding:20px 16px 86px}html{scroll-padding-top:110px}}
 @media(max-width:420px){.selects{grid-template-columns:1fr}.compare-card{padding:9px}.compare-values strong{font-size:19px}.hero-aside strong{font-size:35px}#chat-panel{right:12px;left:12px;width:auto}#chat-launcher{right:12px;bottom:12px}.dashboard section{padding:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Final layout refinements */
+.data-table thead th{position:sticky;top:0;z-index:1}.data-table tbody th{position:static;background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+.dashboard{align-items:start}.dashboard.expanded-ranks #s1,.dashboard.expanded-ranks #s2{grid-column:1/-1}
+.venn-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.venn-layout .chart svg{max-width:540px!important}.venn-actions{min-width:0}.venn-actions #venn-detail{margin-top:12px}.venn-actions #venn-detail ul{columns:2;column-gap:16px}.venn-actions #venn-detail li{break-inside:avoid}
+@media(max-width:800px){.venn-layout{grid-template-columns:1fr;gap:5px}.venn-actions #venn-detail ul{columns:1}}
 </style>
 </head>
 <body>
@@ -227,11 +234,11 @@ footer{max-width:var(--maxw);margin:auto;text-align:left;padding:22px 32px 88px;
   <section id="s4b" class="wide">
     <div class="eyebrow">Putting it all together</div>
     <h2>Which states show up in more than one problem area?</h2>
-    <p class="lede">Each circle below is one problem: below-average literacy, a bigger-than-average boy-girl gap, and more crowded classrooms than average. A state can land in more than one circle at once. <b>Click any region</b> to see which states are in it — the middle, where all three overlap, is where several problems are stacked on top of each other.</p>
-    <div class="chart" style="padding:20px 8px;">
+    <p class="lede">Each circle below is one problem: below-average literacy, a bigger-than-average boy-girl gap, and an above-average pupil–teacher ratio. A state can land in more than one circle at once. <b>Click any region</b> to see which states are in it — the middle, where all three overlap, is where several problems are stacked on top of each other.</p>
+    <div class="venn-layout"><div class="chart" style="padding:20px 8px;">
       <svg id="venn-svg" viewBox="0 0 760 560" style="width:100%; max-width:640px; display:block; margin:0 auto;"></svg>
     </div>
-    <div class="venn-buttons" id="venn-buttons" aria-label="Select an overlap"></div><div id="venn-detail" class="callout" style="display:none;"></div>
+    <div class="venn-actions"><div class="venn-buttons" id="venn-buttons" aria-label="Select an overlap"></div><div id="venn-detail" class="callout" style="display:none;"></div></div></div>
     <div class="chart-caption">Based on this dataset's own averages · click a region, or one of the labels below it, to see the state list</div>
   </section>
 
@@ -240,10 +247,10 @@ footer{max-width:var(--maxw);margin:auto;text-align:left;padding:22px 32px 88px;
     <h2>Being upfront about the limits</h2>
     <div class="limits">
       <ul>
-        <li><b>This is one snapshot in time (2015-16)</b>, not a multi-year trend — it shows how things looked, not how they're changing.</li>
+        <li><b>This is a historical snapshot (2011 Census literacy and 2015–16 school indicators)</b>, not a multi-year trend — it shows how things looked, not how they're changing.</li>
         <li><b>Telangana isn't included</b> — it split off from Andhra Pradesh in 2014, and its literacy numbers weren't reported separately yet in this data. Left out on purpose, not filled in with a guess.</li>
         <li><b>Delhi's exam pass rate is shown as missing, not zero</b> — the records show no students appeared for that exam that year, which isn't the same as everyone failing.</li>
-        <li>35 of India's 36 states and union territories are included, after cleaning up a real government file with over 600 columns.</li>
+        <li>35 of the 36 states and union territories in the historical dataset are included, after cleaning up a real government file with over 600 columns.</li>
       </ul>
     </div>
     <p style="margin-top:22px;"><span class="tag">What's next</span> Pulling newer government data to show a real multi-year trend, breaking results down by district, and building a small interactive tool to explore the data.</p>
@@ -318,7 +325,7 @@ function renderRank(kind,full=false){
 }
 renderRank('literacy');renderRank('gender');
 document.querySelectorAll('[data-chart]').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('[data-chart="'+btn.dataset.chart+'"]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderRank(btn.dataset.chart,btn.dataset.range==='all');
+ document.querySelectorAll('[data-chart="'+btn.dataset.chart+'"]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});document.querySelector('.dashboard').classList.toggle('expanded-ranks',!!document.querySelector('[data-range="all"].active'));renderRank(btn.dataset.chart,btn.dataset.range==='all');requestAnimationFrame(()=>{if(window.Plotly){['chart-literacy','chart-gender'].forEach(id=>{const plot=document.getElementById(id);if(plot._fullLayout)Plotly.Plots.resize(plot);});}});
 }));
 
 // ---------- Chart 3: literacy vs gender gap scatter ----------
@@ -453,8 +460,8 @@ document.querySelectorAll('[data-chart]').forEach(btn=>btn.addEventListener('cli
   const cA = {x:300, y:225}, cB = {x:460, y:225}, cC = {x:380, y:365};
   const circles = [
     {c:cA, color:BLUE, label:'Below-average literacy', key:'A'},
-    {c:cB, color:RED, label:'Bigger-than-average gender gap', key:'B'},
-    {c:cC, color:'#bc9145', label:'More crowded classrooms', key:'C'},
+    {c:cB, color:RED, label:'Above-average gender gap', key:'B'},
+    {c:cC, color:'#bc9145', label:'Above-average pupil–teacher ratio', key:'C'},
   ];
 
   circles.forEach(circ=>{
@@ -503,6 +510,7 @@ document.querySelectorAll('[data-chart]').forEach(btn=>btn.addEventListener('cli
       (states.length ? `<ul>${states.map(s=>`<li>${s}</li>`).join('')}</ul>` : '<div style="margin-top:6px;">No states fall into this exact combination.</div>');
     // Keep the diagram in view while the selected region updates.
   };
+  showVennDetail('ABC');
 })();
 
 // ============================================================
